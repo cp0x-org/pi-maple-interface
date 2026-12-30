@@ -1,0 +1,18 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:4173 {
+	root * /srv
+	encode zstd gzip
+	header Cache-Control "no-cache"
+	header /assets/* {
+		match status 200 206 304
+		Cache-Control "public, max-age=31536000, immutable"
+	}
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy no-referrer
+	file_server
+}
